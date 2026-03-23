@@ -350,7 +350,7 @@
             <a href="{{ route('projects.index') }}" class="{{ request()->routeIs('projects.*') ? 'active' : '' }}">
                 Projets
             </a>
-            <a href="#" class="{{ request()->routeIs('tickets.*') ? 'active' : '' }}">
+            <a href="{{ route('tickets.index') }}" class="{{ request()->routeIs('tickets.*') ? 'active' : '' }}">
                 Tickets
             </a>
             <a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
