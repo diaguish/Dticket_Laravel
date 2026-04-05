@@ -11,7 +11,7 @@ class AdminController extends Controller
 {
     public function clients()
     {
-        $clients = User::where('role', 'company')
+        $clients = User::where('role', 'client')
             ->withCount('projects')
             ->latest()->get();
 
@@ -20,7 +20,7 @@ class AdminController extends Controller
 
     public function collaborateurs()
     {
-        $collaborateurs = User::where('role', 'user')
+        $collaborateurs = User::where('role', 'collaborateur')
             ->withCount('assignedTickets')
             ->latest()->get();
 

@@ -10,9 +10,9 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    public const ROLE_USER = 'user';
+    public const ROLE_COLLABORATEUR = 'collaborateur';
     public const ROLE_ADMIN = 'admin';
-    public const ROLE_COMPANY = 'company';
+    public const ROLE_CLIENT = 'client';
 
     protected $fillable = [
         'name',

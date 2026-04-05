@@ -370,7 +370,7 @@
         @endif
 
         {{-- CLIENT --}}
-        @if(Auth::user()->role === 'company')
+        @if(Auth::user()->role === 'client')
             <a href="{{ route('dashboard') }}"
                class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 Mes projets
@@ -382,7 +382,7 @@
         @endif
 
         {{-- COLLABORATEUR --}}
-        @if(Auth::user()->role === 'user')
+        @if(Auth::user()->role === 'collaborateur')
             <a href="{{ route('dashboard') }}"
                class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 Mes tickets

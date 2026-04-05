@@ -18,8 +18,8 @@ class DashboardController extends Controller
             $stats = [
                 'projets'        => Project::count(),
                 'tickets'        => Ticket::count(),
-                'clients'        => User::where('role', 'company')->count(),
-                'collaborateurs' => User::where('role', 'user')->count(),
+                'clients'        => User::where('role', 'client')->count(),
+                'collaborateurs' => User::where('role', 'collaborateur')->count(),
             ];
 
             $derniers_tickets = Ticket::with('project', 'assignedTo')
@@ -32,7 +32,7 @@ class DashboardController extends Controller
         }
 
         // ── CLIENT / COMPANY ──
-        if ($user->role === 'company') {
+        if ($user->role === 'client') {
             $projets = Project::where('client_id', $user->id)
                 ->withCount('tickets')
                 ->latest('created_at')->get();
