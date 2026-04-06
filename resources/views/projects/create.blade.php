@@ -37,6 +37,17 @@
                         <div class="form-error">{{ $message }}</div>
                     @enderror
                 </div>
+                <div class="form-group">
+                    <label>Client</label>
+                    <select name="client_id">
+                        @foreach($clients as $client)
+                            <option value="{{ $client->id }}">{{ $client->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('client_id')
+                        <div class="form-error">{{ $message }}</div>
+                    @enderror
+                </div>
 
                 <div style="display:flex; gap:0.75rem; margin-top:1.5rem;">
                     <button type="submit" class="btn btn-primary">Créer le projet</button>

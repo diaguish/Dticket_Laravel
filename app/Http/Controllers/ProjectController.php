@@ -18,23 +18,25 @@ class ProjectController extends Controller
     // Affiche le formulaire de création
     public function create()
     {
-        return view('projects.create');
+        $clients = \App\Models\User::where('role', 'client')->orderBy('name')->get();
+        return view('projects.create', compact('clients'));
     }
 
     // Sauvegarde un nouveau projet
     public function store(Request $request)
     {
         $request->validate([
-            'name'        => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'status'      => 'required|in:actif,archive',
+            'status' => 'required|in:actif,archive',
+            'client_id' => 'required|exists:users,id',
         ]);
 
         Project::create([
-            'name'        => $request->name,
+            'name' => $request->name,
             'description' => $request->description,
-            'status'      => $request->status,
-            'client_id'   => Auth::id(),
+            'status' => $request->status,
+            'client_id' => $request->client_id,
         ]);
 
         return redirect()->route('projects.index')->with('success', 'Projet créé avec succès !');
@@ -57,9 +59,9 @@ class ProjectController extends Controller
     public function update(Request $request, Project $project)
     {
         $request->validate([
-            'name'        => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'status'      => 'required|in:actif,archive',
+            'status' => 'required|in:actif,archive',
         ]);
 
         $project->update($request->only('name', 'description', 'status'));

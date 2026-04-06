@@ -328,9 +328,12 @@
                     <div class="form-group full">
                         <label>Je suis</label>
                         <select name="role">
-                            <option value="user" {{ old('role') == 'collaborateur' ? 'selected' : '' }}>👤 Collaborateur</option>
-                            <option value="company" {{ old('role') == 'client' ? 'selected' : '' }}>🏢 Client /
-                                Entreprise</option>
+                            <option value="collaborateur" {{ old('role') == 'collaborateur' ? 'selected' : '' }}>
+                                👤 Collaborateur
+                            </option>
+                            <option value="client" {{ old('role') == 'client' ? 'selected' : '' }}>
+                                🏢 Client / Entreprise
+                            </option>
                         </select>
                         @error('role')
                             <div class="form-error">{{ $message }}</div>
