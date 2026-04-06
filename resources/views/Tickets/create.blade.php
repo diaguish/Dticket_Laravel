@@ -19,7 +19,8 @@
 
                 <div class="form-group">
                     <label>Description</label>
-                    <textarea name="description" rows="4" placeholder="Décrivez le ticket...">{{ old('description') }}</textarea>
+                    <textarea name="description" rows="4"
+                        placeholder="Décrivez le ticket...">{{ old('description') }}</textarea>
                     @error('description') <div class="form-error">{{ $message }}</div> @enderror
                 </div>
 
@@ -29,7 +30,7 @@
                         <select name="project_id" required>
                             <option value="">-- Choisir --</option>
                             @foreach($projects as $project)
-                                <option value="{{ $project->id }}" {{ old('project_id') == $project->id ? 'selected' : '' }}>
+                                <option value="{{ $project->id }}" {{ (old('project_id', $selectedProjectId) == $project->id) ? 'selected' : '' }}>
                                     {{ $project->name }}
                                 </option>
                             @endforeach
@@ -73,7 +74,8 @@
                         <label>Facturation</label>
                         <select name="billing_type" required>
                             @foreach(['Inclus', 'Facturable'] as $b)
-                                <option value="{{ $b }}" {{ old('billing_type', 'Inclus') == $b ? 'selected' : '' }}>{{ $b }}</option>
+                                <option value="{{ $b }}" {{ old('billing_type', 'Inclus') == $b ? 'selected' : '' }}>{{ $b }}
+                                </option>
                             @endforeach
                         </select>
                         @error('billing_type') <div class="form-error">{{ $message }}</div> @enderror
@@ -81,7 +83,8 @@
 
                     <div class="form-group">
                         <label>Temps estimé (minutes)</label>
-                        <input type="number" name="estimated_minutes" value="{{ old('estimated_minutes') }}" min="0" placeholder="Ex: 120">
+                        <input type="number" name="estimated_minutes" value="{{ old('estimated_minutes') }}" min="0"
+                            placeholder="Ex: 120">
                         @error('estimated_minutes') <div class="form-error">{{ $message }}</div> @enderror
                     </div>
                 </div>

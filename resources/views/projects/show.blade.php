@@ -24,6 +24,10 @@
 
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
             <h2 style="font-size:1.1rem; font-weight:700;">Tickets ({{ $project->tickets->count() }})</h2>
+            <a href="{{ route('tickets.create', ['project_id' => $project->id, 'from_project' => 1]) }}"
+                class="btn btn-primary">
+                + Nouveau ticket
+            </a>
         </div>
 
         @if($project->tickets->isEmpty())
