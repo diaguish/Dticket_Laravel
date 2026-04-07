@@ -6,6 +6,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\TimeEntryController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -33,6 +34,15 @@ Route::middleware('auth')->group(function () {
     Route::resource('tickets', TicketController::class);
     Route::get('/admin/clients', [AdminController::class, 'clients'])->name('admin.clients');
     Route::get('/admin/collaborateurs', [AdminController::class, 'collaborateurs'])->name('admin.collaborateurs');
+     
+    Route::post('/tickets/{ticket}/time-entries', [TimeEntryController::class, 'store'])
+        ->name('time-entries.store');
+    Route::delete('/time-entries/{timeEntry}', [TimeEntryController::class, 'destroy'])
+        ->name('time-entries.destroy');
+
+    // Changement de statut
+    Route::patch('/tickets/{ticket}/statut', [TicketController::class, 'changerStatut'])
+        ->name('tickets.statut');
 });
 
 require __DIR__ . '/auth.php';

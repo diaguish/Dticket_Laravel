@@ -73,6 +73,17 @@ class TicketController extends Controller
         return view('tickets.edit', compact('ticket', 'projects', 'users'));
     }
 
+    public function changerStatut(Request $request, Ticket $ticket)
+    {
+        $request->validate([
+            'status' => 'required|in:Nouveau,Assigné,En cours,En test',
+        ]);
+
+        $ticket->update(['status' => $request->status]);
+
+        return back()->with('success', 'Statut mis à jour !');
+    }
+
     // Mise à jour
     public function update(Request $request, Ticket $ticket)
     {
