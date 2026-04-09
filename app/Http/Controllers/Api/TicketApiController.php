@@ -22,7 +22,7 @@ class TicketApiController extends Controller
                 'projet'      => $t->project->name ?? null,
                 'assigne_a'   => $t->assignedTo->name ?? null,
                 'cree_par'    => $t->creator->name ?? null,
-                'created_at'  => $t->created_at->format('d/m/Y'),
+                'created_at' =>  $t->created_at,
             ]);
 
         return response()->json([
