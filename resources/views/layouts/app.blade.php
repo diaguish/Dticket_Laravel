@@ -390,7 +390,7 @@
         @endif
 
         {{-- COMMUN --}}
-        <a href="{{ route('profile.edit') }}"
+        <a href="{{ route('dashboard') }}"
            class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
             {{ Auth::user()->name }}
         </a>
