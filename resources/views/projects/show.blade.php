@@ -23,50 +23,85 @@
         </div>
 
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
-            <h2 style="font-size:1.1rem; font-weight:700;">Tickets ({{ $project->tickets->count() }})</h2>
-            <a href="{{ route('tickets.create', ['project_id' => $project->id, 'from_project' => 1]) }}"
-                class="btn btn-primary">
-                + Nouveau ticket
-            </a>
+            <h2 style="font-size:1.1rem; font-weight:700;">
+                Tickets — <span id="tickets-count">...</span>
+            </h2>
+            @if(auth()->user()->role !== 'client')
+                <a href="{{ route('tickets.create', ['project_id' => $project->id, 'from_project' => 1]) }}"
+                    class="btn btn-primary">
+                    + Nouveau ticket
+                </a>
+            @endif
         </div>
 
-        @if($project->tickets->isEmpty())
+        {{-- Zone chargée via API --}}
+        <div id="tickets-container">
             <div class="card" style="text-align:center; padding:2rem; color:var(--text-light);">
-                Aucun ticket sur ce projet.
+                Chargement des tickets...
             </div>
-        @else
-            <div class="card">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Titre</th>
-                            <th>Statut</th>
-                            <th>Priorité</th>
-                            <th>Assigné à</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($project->tickets as $ticket)
-                            <tr>
-                                <td style="font-weight:600;">{{ $ticket->title }}</td>
-                                <td>
-                                    <span class="badge badge-{{ Str::slug($ticket->status) }}">
-                                        {{ $ticket->status }}
-                                    </span>
-                                </td>
-                                <td>
-                                    <span class="badge badge-{{ strtolower($ticket->priority) }}">
-                                        {{ $ticket->priority }}
-                                    </span>
-                                </td>
-                                <td style="color:var(--text-light);">
-                                    {{ $ticket->assignedTo->name ?? 'Non assigné' }}
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        @endif
+        </div>
     </div>
+
+    <script>
+        const projectId = {{ $project->id }};
+
+        fetch(`/api/projects/${projectId}/tickets`)
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById('tickets-container');
+                const countEl = document.getElementById('tickets-count');
+
+                countEl.textContent = data.tickets.length;
+
+                if (data.tickets.length === 0) {
+                    container.innerHTML = `
+                        <div class="card" style="text-align:center; padding:2rem; color:var(--text-light);">
+                            Aucun ticket sur ce projet.
+                        </div>`;
+                    return;
+                }
+
+                const rows = data.tickets.map(ticket => `
+                    <tr>
+                        <td style="font-weight:600;">
+                            <a href="/tickets/${ticket.id}" style="color:var(--text); text-decoration:none;">
+                                ${ticket.title}
+                            </a>
+                        </td>
+                        <td><span class="badge badge-${slugify(ticket.status)}">${ticket.status}</span></td>
+                        <td><span class="badge badge-${ticket.priority.toLowerCase()}">${ticket.priority}</span></td>
+                        <td style="color:var(--text-light);">${ticket.assigne_a ?? 'Non assigné'}</td>
+                    </tr>
+                `).join('');
+
+                container.innerHTML = `
+                    <div class="card">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Titre</th>
+                                    <th>Statut</th>
+                                    <th>Priorité</th>
+                                    <th>Assigné à</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                    </div>`;
+            })
+            .catch(err => {
+                document.getElementById('tickets-container').innerHTML = `
+                    <div class="card" style="text-align:center; padding:2rem; color:var(--tomato-jam);">
+                        Erreur lors du chargement des tickets.
+                    </div>`;
+            });
+
+        // Convertit "En cours" → "en-cours" pour les classes CSS badge
+        function slugify(str) {
+            return str.toLowerCase()
+                      .replace(/ /g, '-')
+                      .replace(/é|è|ê/g, 'e')
+                      .replace(/à/g, 'a');
+        }
+    </script>
 @endsection

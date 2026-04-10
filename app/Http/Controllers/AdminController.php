@@ -15,7 +15,7 @@ class AdminController extends Controller
             ->withCount('projects')
             ->latest()->get();
 
-        return view('admin.clients', compact('clients'));
+        return view('admin.clients', compact('clients'));//['clients' => $clients]
     }
 
     public function collaborateurs()

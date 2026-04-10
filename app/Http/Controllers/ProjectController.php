@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+ use App\Models\User;
 
 class ProjectController extends Controller
 {
@@ -18,7 +19,7 @@ class ProjectController extends Controller
     // Affiche le formulaire de création
     public function create()
     {
-        $clients = \App\Models\User::where('role', 'client')->orderBy('name')->get();
+        $clients =User::where('role', 'client')->orderBy('name')->get();
         return view('projects.create', compact('clients'));
     }
 

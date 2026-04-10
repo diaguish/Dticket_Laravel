@@ -17,10 +17,8 @@ use App\Http\Controllers\Api\TicketApiController;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
-Route::middleware('auth:sanctum')->group(function () {
-   
+Route::middleware('auth')->group(function () {
+    Route::get('/tickets', [TicketApiController::class, 'index']);
     Route::get('/tickets/{ticket}', [TicketApiController::class, 'show']);
     Route::get('/projects/{project}/tickets', [TicketApiController::class, 'byProject']);
 });
-
- Route::get('/tickets', [TicketApiController::class, 'index']);

@@ -344,67 +344,62 @@
 <body>
 
     {{-- NAVBAR --}}
-   <nav class="navbar">
-    <a href="{{ route('dashboard') }}" class="navbar-brand">d<span>Ticket</span></a>
+    <nav class="navbar">
+        <a href="{{ route('dashboard') }}" class="navbar-brand">d<span>Ticket</span></a>
 
-    <div class="navbar-links">
+        <div class="navbar-links">
 
-        {{-- ADMIN --}}
-        @if(Auth::user()->role === 'admin')
-            <a href="{{ route('projects.index') }}"
-               class="{{ request()->routeIs('projects.*') ? 'active' : '' }}">
-                Projets
-            </a>
-            <a href="{{ route('tickets.index') }}"
-               class="{{ request()->routeIs('tickets.*') ? 'active' : '' }}">
-                Tickets
-            </a>
-            <a href="{{ route('admin.clients') }}"
-               class="{{ request()->routeIs('admin.clients') ? 'active' : '' }}">
-                Clients
-            </a>
-            <a href="{{ route('admin.collaborateurs') }}"
-               class="{{ request()->routeIs('admin.collaborateurs') ? 'active' : '' }}">
-                Collaborateurs
-            </a>
-        @endif
+            {{-- ADMIN --}}
+            @if(Auth::user()->role === 'admin')
+                <a href="{{ route('projects.index') }}" class="{{ request()->routeIs('projects.*') ? 'active' : '' }}">
+                    Projets
+                </a>
+                <a href="{{ route('tickets.index') }}" class="{{ request()->routeIs('tickets.*') ? 'active' : '' }}">
+                    Tickets
+                </a>
+                <a href="{{ route('admin.clients') }}" class="{{ request()->routeIs('admin.clients') ? 'active' : '' }}">
+                    Clients
+                </a>
+                <a href="{{ route('admin.collaborateurs') }}"
+                    class="{{ request()->routeIs('admin.collaborateurs') ? 'active' : '' }}">
+                    Collaborateurs
+                </a>
+            @endif
 
-        {{-- CLIENT --}}
-        @if(Auth::user()->role === 'client')
-            <a href="{{ route('dashboard') }}"
-               class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                Mes projets
+            {{-- CLIENT --}}
+            @if(Auth::user()->role === 'client')
+                <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    Mes projets
+                </a>
+                <a href="{{ route('tickets.index') }}" class="{{ request()->routeIs('tickets.*') ? 'active' : '' }}">
+                    Mes tickets
+                </a>
+            @endif
+
+            {{-- COLLABORATEUR --}}
+            @if(Auth::user()->role === 'collaborateur')
+                <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    Mes tickets
+                </a>
+            @endif
+
+            {{-- COMMUN --}}
+            <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                {{ Auth::user()->name }}
             </a>
-            <a href="{{ route('tickets.index') }}"
-               class="{{ request()->routeIs('tickets.*') ? 'active' : '' }}">
-                Mes tickets
+            <a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                ⚙️ Paramètres
             </a>
-        @endif
 
-        {{-- COLLABORATEUR --}}
-        @if(Auth::user()->role === 'collaborateur')
-            <a href="{{ route('dashboard') }}"
-               class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                Mes tickets
-            </a>
-        @endif
+            <form method="POST" action="{{ route('logout') }}" style="display:inline">
+                @csrf
+                <button type="submit" class="btn btn-secondary" style="font-size:0.8rem; padding: 0.35rem 0.9rem;">
+                    Déconnexion
+                </button>
+            </form>
 
-        {{-- COMMUN --}}
-        <a href="{{ route('dashboard') }}"
-           class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
-            {{ Auth::user()->name }}
-        </a>
-
-        <form method="POST" action="{{ route('logout') }}" style="display:inline">
-            @csrf
-            <button type="submit" class="btn btn-secondary"
-                    style="font-size:0.8rem; padding: 0.35rem 0.9rem;">
-                Déconnexion
-            </button>
-        </form>
-
-    </div>
-</nav>
+        </div>
+    </nav>
     {{-- FLASH MESSAGES --}}
     @if(session('success'))
         <div class="flash">

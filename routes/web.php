@@ -7,6 +7,8 @@ use App\Http\Controllers\TicketController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\TimeEntryController;
+use App\Http\Controllers\Api\TicketApiController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -43,6 +45,12 @@ Route::middleware('auth')->group(function () {
     // Changement de statut
     Route::patch('/tickets/{ticket}/statut', [TicketController::class, 'changerStatut'])
         ->name('tickets.statut');
+});
+
+Route::middleware('auth')->prefix('api')->group(function () {
+    Route::get('/projects/{project}/tickets', [TicketApiController::class, 'byProject']);
+    Route::get('/tickets', [TicketApiController::class, 'index']);
+    Route::get('/tickets/{ticket}', [TicketApiController::class, 'show']);
 });
 
 require __DIR__ . '/auth.php';
